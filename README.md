@@ -92,9 +92,14 @@ curl "http://localhost:3000/api/calculate?grossSalary=100000"
 
 ## Screenshots
 
-*Add your screenshots before submission:*
+### Form page (`GET /`)
+![Form](./screenshots/form.png)
 
-* **Form page (`GET /`):** `<!-- ![Form](./screenshots/form.png) -->`
-* **Result page (`POST /calculate`):** `<!-- ![Result](./screenshots/result.png) -->`
-* **Validation error page (`400`):** `<!-- ![Validation Error](./screenshots/error-400.png) -->`
-* **Postman (`GET /api/calculate`):** `<!-- ![Postman](./screenshots/postman.png) -->`
+### Result page (`POST /calculate`)
+![Result](./screenshots/result.png)
+
+### Validation error page (`400`)
+![Validation Error](./screenshots/error-400.png)
+
+### Postman (`GET /api/calculate`)
+![Postman](./screenshots/img.png)
