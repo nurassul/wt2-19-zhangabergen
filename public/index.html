@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Salary calculator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main>
+        <h1>Salary calculator</h1>
+
+        <form action="/calculate" method="post">
+            <label for="grossSalary">Gross monthly salary (KZT)</label>
+            <input id="grossSalary" name="grossSalary" type="number" min="0" step="0.01" required value="{{grossSalary}}">
+            {{errors}}
+            <button type="submit">Calculate net salary</button>
+        </form>
+
+        <footer>
+            <p>Full name: Zhangabergen Nurassyl · Student ID: 254758 </p>
+            <p><a href="/about">Check about me</a></p>
+        </footer>
+    </main>
+</body>
+</html>

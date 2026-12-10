@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1cf5d1a4-c5e6-43fc-b77c-23af77117f9d",
+    "input": {
+      "grossSalary": 123
+    },
+    "result": {
+      "pension": 12.3,
+      "medical": 2.46,
+      "taxBase": 0,
+      "incomeTax": 0,
+      "netSalary": 108.24000000000001
+    },
+    "createdAt": "2026-12-10T13:40:27.099Z"
+  },
+  {
+    "id": "9fad7fea-4101-40ef-b238-4f074168416f",
+    "input": {
+      "grossSalary": 123321321
+    },
+    "result": {
+      "pension": 12332132.100000001,
+      "medical": 2466426.42,
+      "taxBase": 108512762.48,
+      "incomeTax": 10851276.248000002,
+      "netSalary": 97671486.23200001
+    },
+    "createdAt": "2026-12-10T13:40:32.073Z"
+  },
+  {
+    "id": "4a851a14-f0f9-40bc-bab0-70c095c021ca",
+    "input": {
+      "grossSalary": 100000
+    },
+    "result": {
+      "pension": 10000,
+      "medical": 2000,
+      "taxBase": 78000,
+      "incomeTax": 7800,
+      "netSalary": 80200
+    },
+    "createdAt": "2026-12-10T19:14:17.979Z"
+  },
+  {
+    "id": "8326a121-47a6-4b4a-a607-1151de1e361d",
+    "input": {
+      "grossSalary": 100000
+    },
+    "result": {
+      "pension": 10000,
+      "medical": 2000,
+      "taxBase": 78000,
+      "incomeTax": 7800,
+      "netSalary": 80200
+    },
+    "createdAt": "2026-12-10T19:16:59.199Z"
+  }
+]
