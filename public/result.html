@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Salary result</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main>
+        <h1>Salary result</h1>
+        <p><strong>Net monthly salary: {{netSalary}} ₸</strong></p>
+        <dl>
+            <dt>Gross monthly salary</dt>
+            <dd>{{grossSalary}} ₸</dd>
+            <dt>Pension contribution</dt>
+            <dd>{{pension}} ₸</dd>
+            <dt>Medical insurance</dt>
+            <dd>{{medical}} ₸</dd>
+            <dt>Taxable income</dt>
+            <dd>{{taxBase}} ₸</dd>
+            <dt>Income tax</dt>
+            <dd>{{incomeTax}} ₸</dd>
+        </dl>
+        <p><a href="/">Calculate again</a></p>
+        <p><a href="/api/history?limit=10">Last 10 calculations</a></p>
+        <footer>Full name: Zhangabergen Nurassyl · Student ID: 254758</footer>
+    </main>
+</body>
+</html>

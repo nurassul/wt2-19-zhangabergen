@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1cf5d1a4-c5e6-43fc-b77c-23af77117f9d",
+    "input": {
+      "grossSalary": 123
+    },
+    "result": {
+      "pension": 12.3,
+      "medical": 2.46,
+      "taxBase": 0,
+      "incomeTax": 0,
+      "netSalary": 108.24000000000001
+    },
+    "createdAt": "2026-12-10T13:40:27.099Z"
+  },
+  {
+    "id": "9fad7fea-4101-40ef-b238-4f074168416f",
+    "input": {
+      "grossSalary": 123321321
+    },
+    "result": {
+      "pension": 12332132.100000001,
+      "medical": 2466426.42,
+      "taxBase": 108512762.48,
+      "incomeTax": 10851276.248000002,
+      "netSalary": 97671486.23200001
+    },
+    "createdAt": "2026-12-10T13:40:32.073Z"
+  }
+]
