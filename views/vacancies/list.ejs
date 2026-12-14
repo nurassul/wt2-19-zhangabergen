@@ -1,0 +1,88 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+    <div>
+        <h1>Vacancies</h1>
+        <p class="muted"><%= vacancies.length %> open <%= vacancies.length === 1 ? 'position' : 'positions' %></p>
+    </div>
+    <a class="btn" href="/vacancies/new">Post a vacancy</a>
+</div>
+
+<% if (msg === 'deleted') { %>
+    <p class="notice">Vacancy deleted.</p>
+<% } %>
+
+<form method="get" action="/vacancies" class="filter-bar">
+    <div class="field">
+        <label for="q">Search</label>
+        <input id="q" name="q" type="text" placeholder="Title, company, or city" value="<%= query.q || '' %>">
+    </div>
+
+    <div class="field">
+        <label for="employment">Employment</label>
+        <select id="employment" name="employment">
+            <option value="">All types</option>
+            <% for (const opt of employmentOptions) { %>
+                <option value="<%= opt %>" <%= query.employment === opt ? 'selected' : '' %>><%= opt %></option>
+            <% } %>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+            <% const currentSort = query.sort || 'createdAt' %>
+            <% for (const opt of sortOptions) { %>
+                <option value="<%= opt %>" <%= currentSort === opt ? 'selected' : '' %>><%= opt %></option>
+            <% } %>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="order">Order</label>
+        <% const currentOrder = query.order || 'desc' %>
+        <select id="order" name="order">
+            <option value="desc" <%= currentOrder === 'desc' ? 'selected' : '' %>>Descending</option>
+            <option value="asc" <%= currentOrder === 'asc' ? 'selected' : '' %>>Ascending</option>
+        </select>
+    </div>
+
+    <div class="filter-actions">
+        <button type="submit" class="btn">Apply</button>
+        <a class="btn btn-secondary" href="/vacancies">Reset</a>
+    </div>
+</form>
+
+<% if (vacancies.length === 0) { %>
+    <div class="empty-state">
+        <p>No vacancies match your current filters.</p>
+        <a href="/vacancies" class="text-link">Clear filters →</a>
+    </div>
+<% } else { %>
+    <div class="vacancy-list">
+        <% for (const item of vacancies) { %>
+            <article class="vacancy-card">
+                <div class="vacancy-top">
+                    <div>
+                        <h2 class="vacancy-title">
+                            <a href="/vacancies/<%= item.id %>"><%= item.title %></a>
+                        </h2>
+                        <p class="vacancy-company"><%= item.company %> · <%= item.city %></p>
+                    </div>
+                    <p class="salary"><%= item.salaryFrom.toLocaleString('en-US') %> – <%= item.salaryTo.toLocaleString('en-US') %> ₸</p>
+                </div>
+                <div class="vacancy-bottom">
+                    <div class="tags">
+                        <span class="tag"><%= item.employment %></span>
+                        <% if (item.remote) { %>
+                            <span class="tag tag-remote">Remote</span>
+                        <% } %>
+                    </div>
+                    <span class="deadline">Apply by <%= item.deadline %></span>
+                </div>
+            </article>
+        <% } %>
+    </div>
+<% } %>
+
+<%- include('../partials/footer') %>

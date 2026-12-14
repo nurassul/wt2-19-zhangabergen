@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+
+<p class="back-row"><a href="/vacancies" class="text-link">← Back to vacancies</a></p>
+
+<% if (msg === 'created') { %>
+    <p class="notice">Vacancy created.</p>
+<% } else if (msg === 'updated') { %>
+    <p class="notice">Vacancy updated.</p>
+<% } %>
+
+<article class="detail-card">
+    <div class="detail-head">
+        <div>
+            <h1><%= vacancy.title %></h1>
+            <p class="vacancy-company"><%= vacancy.company %> · <%= vacancy.city %></p>
+        </div>
+        <p class="salary salary-lg"><%= vacancy.salaryFrom.toLocaleString('en-US') %> – <%= vacancy.salaryTo.toLocaleString('en-US') %> ₸</p>
+    </div>
+
+    <div class="tags detail-tags">
+        <span class="tag"><%= vacancy.employment %></span>
+        <span class="tag <%= vacancy.remote ? 'tag-remote' : '' %>"><%= vacancy.remote ? 'Remote' : 'On-site' %></span>
+        <span class="tag">Deadline: <%= vacancy.deadline %></span>
+    </div>
+
+    <dl class="detail-list">
+        <dt>Company</dt>
+        <dd><%= vacancy.company %></dd>
+
+        <dt>City</dt>
+        <dd><%= vacancy.city %></dd>
+
+        <dt>Employment</dt>
+        <dd><%= vacancy.employment %></dd>
+
+        <dt>Salary range</dt>
+        <dd><%= vacancy.salaryFrom.toLocaleString('en-US') %> – <%= vacancy.salaryTo.toLocaleString('en-US') %> KZT</dd>
+
+        <dt>Work format</dt>
+        <dd><%= vacancy.remote ? 'Remote available' : 'On-site' %></dd>
+
+        <dt>Application deadline</dt>
+        <dd><%= vacancy.deadline %></dd>
+
+        <dt>Created</dt>
+        <dd><%= vacancy.createdAt.slice(0, 10) %></dd>
+
+        <dt>Last updated</dt>
+        <dd><%= vacancy.updatedAt.slice(0, 10) %></dd>
+    </dl>
+
+    <div class="actions detail-actions">
+        <a class="btn" href="/vacancies/<%= vacancy.id %>/edit">Edit vacancy</a>
+        <form action="/vacancies/<%= vacancy.id %>/delete" method="post" onsubmit="return confirm('Are you sure you want to delete this vacancy?')">
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+    </div>
+</article>
+
+<%- include('../partials/footer') %>

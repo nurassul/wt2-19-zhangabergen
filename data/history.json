@@ -68,5 +68,19 @@
       "netSalary": 80200
     },
     "createdAt": "2026-12-11T08:58:16.177Z"
+  },
+  {
+    "id": "4ca4c07f-beef-4264-bc72-e142112d2177",
+    "input": {
+      "grossSalary": 200000
+    },
+    "result": {
+      "pension": 20000,
+      "medical": 4000,
+      "taxBase": 166000,
+      "incomeTax": 16600,
+      "netSalary": 159400
+    },
+    "createdAt": "2026-12-13T08:27:48.578Z"
   }
 ]
