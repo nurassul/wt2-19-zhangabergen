@@ -1,0 +1,88 @@
+<%- include('../partials/header') %>
+
+<p class="back-row"><a href="/vacancies" class="text-link">← Back to vacancies</a></p>
+
+<section class="panel form-panel">
+    <h1><%= title %></h1>
+
+    <form action="<%= action %>" method="post" class="stack-form">
+        <div class="field">
+            <label for="title">Job title</label>
+            <input id="title" name="title" type="text" required minlength="2" maxlength="120" value="<%= values.title ?? '' %>">
+            <% if (errors.title) { %>
+                <p class="error"><%= errors.title %></p>
+            <% } %>
+        </div>
+
+        <div class="field-row">
+            <div class="field">
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" required minlength="2" maxlength="120" value="<%= values.company ?? '' %>">
+                <% if (errors.company) { %>
+                    <p class="error"><%= errors.company %></p>
+                <% } %>
+            </div>
+
+            <div class="field">
+                <label for="city">City</label>
+                <input id="city" name="city" type="text" required minlength="2" maxlength="80" value="<%= values.city ?? '' %>">
+                <% if (errors.city) { %>
+                    <p class="error"><%= errors.city %></p>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="field-row">
+            <div class="field">
+                <label for="employment">Employment type</label>
+                <select id="employment" name="employment" required>
+                    <option value="">Select type...</option>
+                    <% for (const opt of employmentOptions) { %>
+                        <option value="<%= opt %>" <%= values.employment === opt ? 'selected' : '' %>><%= opt %></option>
+                    <% } %>
+                </select>
+                <% if (errors.employment) { %>
+                    <p class="error"><%= errors.employment %></p>
+                <% } %>
+            </div>
+
+            <div class="field">
+                <label for="deadline">Application deadline</label>
+                <input id="deadline" name="deadline" type="date" required value="<%= values.deadline ?? '' %>">
+                <% if (errors.deadline) { %>
+                    <p class="error"><%= errors.deadline %></p>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="field-row">
+            <div class="field">
+                <label for="salaryFrom">Salary from (KZT)</label>
+                <input id="salaryFrom" name="salaryFrom" type="number" required min="0" max="100000000" step="1" value="<%= values.salaryFrom ?? '' %>">
+                <% if (errors.salaryFrom) { %>
+                    <p class="error"><%= errors.salaryFrom %></p>
+                <% } %>
+            </div>
+
+            <div class="field">
+                <label for="salaryTo">Salary to (KZT)</label>
+                <input id="salaryTo" name="salaryTo" type="number" required min="0" max="100000000" step="1" value="<%= values.salaryTo ?? '' %>">
+                <% if (errors.salaryTo) { %>
+                    <p class="error"><%= errors.salaryTo %></p>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="checkbox-field">
+            <input id="remote" name="remote" type="checkbox" value="true" <%= (values.remote === true || values.remote === 'true' || values.remote === 'on') ? 'checked' : '' %>>
+            <label for="remote">Remote work available</label>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn"><%= submitLabel %></button>
+            <a class="btn btn-secondary" href="/vacancies">Cancel</a>
+        </div>
+    </form>
+</section>
+
+<%- include('../partials/footer') %>

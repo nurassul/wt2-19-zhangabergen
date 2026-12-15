@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<section class="panel form-panel">
+    <h1>Net Salary Calculator</h1>
+    <p class="muted">Simplified Kazakhstan monthly net salary estimate (10% pension, 2% medical, 10% income tax after 10,000 KZT standard deduction).</p>
+
+    <form action="/calculator" method="post" class="stack-form">
+        <div class="field">
+            <label for="grossSalary">Gross monthly salary (KZT)</label>
+            <input id="grossSalary" name="grossSalary" type="number" min="0" step="0.01" required value="<%= values.grossSalary || '' %>">
+            <% if (errors.grossSalary) { %>
+                <p class="error"><%= errors.grossSalary %></p>
+            <% } %>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn">Calculate net salary</button>
+        </div>
+    </form>
+
+    <% if (result) { %>
+        <div class="calc-result">
+            <p class="eyebrow">Estimated Take-Home Pay</p>
+            <p class="salary salary-lg"><%= result.netSalary.toFixed(2) %> ₸</p>
+            <dl class="detail-list">
+                <dt>Pension contribution (10%)</dt>
+                <dd><%= result.pension.toFixed(2) %> ₸</dd>
+                <dt>Medical insurance (2%)</dt>
+                <dd><%= result.medical.toFixed(2) %> ₸</dd>
+                <dt>Taxable income</dt>
+                <dd><%= result.taxBase.toFixed(2) %> ₸</dd>
+                <dt>Income tax (10%)</dt>
+                <dd><%= result.incomeTax.toFixed(2) %> ₸</dd>
+            </dl>
+        </div>
+    <% } %>
+</section>
+
+<%- include('partials/footer') %>
