@@ -1,29 +1,42 @@
 function errorHandler(err, req, res, next) {
     let status = err.statusCode || 500
+    let errorName = err.name || 'Error'
+    let message = err.message
 
-    switch (err.name) {
-        case 'ValidationError':
-            status = 400
-            break
-        case 'NotFoundError':
-            status = 404
-            break
-        case 'ConflictError':
-            status = 409
-            break
+    if (err.code === '23505') {
+        status = 409
+        errorName = 'Conflict'
+        message = 'Record already exists'
+    } else if (err.code === '23503') {
+        status = req.method === 'DELETE' ? 409 : 400
+        errorName = status === 409 ? 'Conflict' : 'ValidationError'
+        message = status === 409 ? 'Cannot delete record with related records' : 'Referenced record does not exist'
+    } else if (err.code === '23514' || err.code === '22P02') {
+        status = 400
+        errorName = 'ValidationError'
+        message = 'Invalid input or constraint violation'
+    } else if (err.name === 'ValidationError') {
+        status = 400
+    } else if (err.name === 'NotFoundError' || err.name === 'NotFound') {
+        status = 404
+        errorName = 'NotFound'
+    } else if (err.name === 'ConflictError') {
+        status = 409
+        errorName = 'Conflict'
     }
 
-    if (status === 500) {
+    if (err.code || status === 500) {
         console.error(err.stack || err)
     }
 
-    const message = status === 500 ? 'Internal server error' : err.message
+    if (status === 500) {
+        message = 'Internal server error'
+    }
 
-    if (req.path.startsWith('/api/')) {
+    if (req.originalUrl.startsWith('/api/')) {
         if (err.details) {
             return res.status(status).json({ error: 'ValidationError', details: err.details })
         }
-        const errorName = status === 404 ? 'NotFound' : (err.name || 'Error')
         return res.status(status).json({ error: errorName, message })
     }
 

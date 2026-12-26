@@ -47,6 +47,11 @@ function checkField(str, rules) {
         return { value: str }
     }
 
+    if (rules.type === 'email') {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str)) return 'Invalid email address.'
+        return { value: str.toLowerCase() }
+    }
+
     return { value: str }
 }
 
