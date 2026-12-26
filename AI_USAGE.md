@@ -1,17 +1,20 @@
-# AI Usage Disclosure — Assignment 1
+# AI Usage Disclosure
 
 * **Student:** Zhangabergen Nurassyl (`SE-2521`)
 * **Student ID:** `254758`
-* **Variant:** 19 — Job Board and Internships (Net Salary Calculator)
+* **Variant:** 19 — Job Board and Internships
 
 ## Tools Used
 * AI coding assistant (Antigravity / Gemini)
 
-## How AI Was Used
-1. **Understanding requirements and concepts:** Asked for explanations of Assignment 1 requirements (R1–R9), Node.js `node:http` request/response lifecycle, streaming body parsing, status codes (`400`, `404`, `405`, `413`, `500`), async `fs/promises`, and promise queues for safe concurrent writes.
-2. **Code review and debugging:** Used AI to check the implementation against the requirements, identify missing pieces (such as template placeholder rendering on `GET /`, returning `400` HTML with preserved input values, JSON `404` for `/api/*`, and `500` handling for corrupted `data/history.json`), and wire up `lib/validate.js` and `lib/http-utils.js`.
-3. **Documentation and verification:** Helped structure `README.md` and verify all routes, edge cases, and unit tests (`node --test`).
-4. **Defense preparation:** Reviewed line-by-line request flow and theory questions from the defense bank.
+## Assignment 1
+* Used AI to review Assignment 1 requirements, fix template rendering and error handling in `server.js`, organize `README.md`, and prepare for defense questions.
+
+## Assignment 2
+* Used AI to guide the Express 5 MVC structure (`routes/`, `controllers/`, `services/`, `models/`, `middlewares/`), verify validation and error-handling middleware, style EJS views with Poppins, and capture screenshots for `README.md`.
+
+## Assignment 3
+* Used AI to design the 3-table PostgreSQL schema (`companies`, `vacancies`, `applications`) and Docker setup, replace the JSON repository with parameterized `pg` queries, implement the application transaction (`BEGIN/COMMIT/ROLLBACK`) and company aggregate report, build the `Arbeitnow` and `ExchangeRate-API` clients with timeouts and caching, and generate the Postman collection and `README.md`.
 
 ## Verification
-All code, unit tests (`tests/calculator.test.js`), HTTP endpoints, and screenshots were tested locally and reviewed by me before submission.
+All SQL files, endpoints, tests, and configurations were reviewed and checked locally before submission.

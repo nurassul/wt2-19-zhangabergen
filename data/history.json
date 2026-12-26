@@ -82,5 +82,19 @@
       "netSalary": 159400
     },
     "createdAt": "2026-12-13T08:27:48.578Z"
+  },
+  {
+    "id": "4329836f-7c5d-4e76-97de-d008ad25b082",
+    "input": {
+      "grossSalary": 13212321
+    },
+    "result": {
+      "pension": 1321232.1,
+      "medical": 264246.42,
+      "taxBase": 11616842.48,
+      "incomeTax": 1161684.2480000001,
+      "netSalary": 10465158.232
+    },
+    "createdAt": "2026-12-23T11:54:09.255Z"
   }
 ]

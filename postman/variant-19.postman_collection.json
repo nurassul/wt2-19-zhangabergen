@@ -1,0 +1,475 @@
+{
+  "info": {
+    "name": "WT2 Assignment 3 - Variant 19 (Job Board & Internships)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "createdVacancyId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Positive Tests",
+      "item": [
+        {
+          "name": "GET /api/vacancies (list, filter, sort, pagination)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns data array and meta', () => {",
+                  "  pm.expect(body.data).to.be.an('array');",
+                  "  pm.expect(body.meta).to.include.all.keys('page', 'limit', 'total');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vacancies?employment=internship&sort=salaryFrom&order=asc&page=1&limit=5"
+          }
+        },
+        {
+          "name": "POST /api/vacancies (create and save id)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Has Location header', () => pm.response.to.have.header('Location'));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns created vacancy with id', () => {",
+                  "  pm.expect(body).to.have.property('id');",
+                  "  pm.expect(body.title).to.eql('Node.js Intern (Postman)');",
+                  "});",
+                  "pm.collectionVariables.set('createdVacancyId', body.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": \"{{seededCompanyId}}\",\n  \"title\": \"Node.js Intern (Postman)\",\n  \"city\": \"Astana\",\n  \"employment\": \"internship\",\n  \"salaryFrom\": 210000,\n  \"salaryTo\": 310000,\n  \"remote\": true,\n  \"deadline\": \"2027-07-01\"\n}"
+            },
+            "url": "{{baseUrl}}/api/vacancies"
+          }
+        },
+        {
+          "name": "GET /api/vacancies/:id (JOIN with company and applications)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Includes companyInfo and applications array', () => {",
+                  "  pm.expect(body.companyInfo).to.be.an('object');",
+                  "  pm.expect(body.applications).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vacancies/{{createdVacancyId}}"
+          }
+        },
+        {
+          "name": "GET /api/vacancies/:id?include=external (with EUR rate enrichment)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Includes external salary conversion', () => {",
+                  "  pm.expect(body.external).to.be.an('object');",
+                  "  pm.expect(body.external).to.have.property('salaryFromEur');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vacancies/{{createdVacancyId}}?include=external"
+          }
+        },
+        {
+          "name": "PUT /api/vacancies/:id (update created vacancy)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Title and salary updated', () => {",
+                  "  pm.expect(body.title).to.eql('Node.js Junior Developer');",
+                  "  pm.expect(body.salaryTo).to.eql(450000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": \"{{seededCompanyId}}\",\n  \"title\": \"Node.js Junior Developer\",\n  \"city\": \"Almaty\",\n  \"employment\": \"full-time\",\n  \"salaryFrom\": 300000,\n  \"salaryTo\": 450000,\n  \"remote\": false,\n  \"deadline\": \"2027-08-01\"\n}"
+            },
+            "url": "{{baseUrl}}/api/vacancies/{{createdVacancyId}}"
+          }
+        },
+        {
+          "name": "POST /api/vacancies/:id/applications (transaction)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns created application', () => {",
+                  "  pm.expect(body).to.have.property('id');",
+                  "  pm.expect(body.candidateEmail).to.eql('new.candidate@example.com');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidateName\": \"Nurlan Sadykov\",\n  \"candidateEmail\": \"new.candidate@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/vacancies/{{createdVacancyId}}/applications"
+          }
+        },
+        {
+          "name": "GET /api/vacancies/:id/applications",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns array with new application', () => {",
+                  "  pm.expect(body).to.be.an('array');",
+                  "  pm.expect(body.length).to.be.above(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vacancies/{{createdVacancyId}}/applications"
+          }
+        },
+        {
+          "name": "GET /api/reports/companies (JOIN + GROUP BY report)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns aggregated report rows', () => {",
+                  "  pm.expect(body).to.be.an('array');",
+                  "  pm.expect(body[0]).to.include.all.keys('name', 'vacanciesCount', 'applicationsCount', 'avgSalaryFrom');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reports/companies"
+          }
+        },
+        {
+          "name": "GET /api/external/jobs (Arbeitnow external API)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns cleaned jobs list', () => {",
+                  "  pm.expect(body.source).to.eql('Arbeitnow');",
+                  "  pm.expect(body.jobs).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/external/jobs?q=developer"
+          }
+        },
+        {
+          "name": "POST /api/vacancies (create disposable vacancy for DELETE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('disposableVacancyId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": \"{{seededCompanyId}}\",\n  \"title\": \"Temporary Role\",\n  \"city\": \"Astana\",\n  \"employment\": \"part-time\",\n  \"salaryFrom\": 100000,\n  \"salaryTo\": 150000,\n  \"remote\": true,\n  \"deadline\": \"2027-09-01\"\n}"
+            },
+            "url": "{{baseUrl}}/api/vacancies"
+          }
+        },
+        {
+          "name": "DELETE /api/vacancies/:id (204 No Content)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.response.to.have.status(204));",
+                  "pm.test('Empty body', () => pm.expect(pm.response.text()).to.eql(''));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/vacancies/{{disposableVacancyId}}"
+          }
+        },
+        {
+          "name": "GET /api/calculate (A1 net salary calculator)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Net salary is 80200', () => pm.expect(pm.response.json().result.netSalary).to.eql(80200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/calculate?grossSalary=100000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Negative Tests",
+      "item": [
+        {
+          "name": "400 Validation error (salaryTo < salaryFrom and past deadline)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Error is ValidationError with details', () => {",
+                  "  pm.expect(body.error).to.eql('ValidationError');",
+                  "  pm.expect(body.details).to.be.an('object');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": \"{{seededCompanyId}}\",\n  \"title\": \"Invalid Salary Role\",\n  \"city\": \"Astana\",\n  \"employment\": \"internship\",\n  \"salaryFrom\": 500000,\n  \"salaryTo\": 100000,\n  \"deadline\": \"2020-01-01\"\n}"
+            },
+            "url": "{{baseUrl}}/api/vacancies"
+          }
+        },
+        {
+          "name": "400 Bad UUID syntax (22P02)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Returns ValidationError JSON', () => pm.expect(pm.response.json().error).to.eql('ValidationError'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vacancies/not-a-valid-uuid"
+          }
+        },
+        {
+          "name": "404 Non-existent vacancy UUID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Returns NotFound JSON', () => pm.expect(pm.response.json().error).to.eql('NotFound'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vacancies/00000000-0000-4000-8000-000000000000"
+          }
+        },
+        {
+          "name": "409 Duplicate application (UNIQUE violation 23505)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Returns Conflict JSON', () => pm.expect(pm.response.json().error).to.eql('Conflict'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidateName\": \"Aibek Nurlanov\",\n  \"candidateEmail\": \"aibek@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/vacancies/{{seededVacancyWithAppsId}}/applications"
+          }
+        },
+        {
+          "name": "409 Delete vacancy with applications (ON DELETE RESTRICT 23503)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Returns Conflict JSON', () => pm.expect(pm.response.json().error).to.eql('Conflict'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/vacancies/{{seededVacancyWithAppsId}}"
+          }
+        },
+        {
+          "name": "400 External API missing query q",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Returns ValidationError', () => pm.expect(pm.response.json().error).to.eql('ValidationError'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/external/jobs"
+          }
+        },
+        {
+          "name": "404 External API nothing found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Returns NotFound', () => pm.expect(pm.response.json().error).to.eql('NotFound'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/external/jobs?q=zzzzzznotfound999"
+          }
+        },
+        {
+          "name": "502/504 Upstream failure (run with invalid ARBEITNOW_API_URL in .env)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 502 or 504 when upstream fails', () => {",
+                  "  pm.expect([502, 504]).to.include(pm.response.code);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/external/jobs?q=upstream-test",
+            "description": "To verify 502/504, set ARBEITNOW_API_URL=http://127.0.0.1:1/fail in .env and restart the server."
+          }
+        }
+      ]
+    }
+  ]
+}
